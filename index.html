@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Money Manager Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+  <section id="loginPage" class="login-page">
+    <form id="loginForm" class="login-card">
+      <div class="logo">M</div>
+      <h1>Money Manager <span>Pro</span></h1>
+      <p>Personal finance dashboard</p>
+
+      <label for="username">Username</label>
+      <input id="username" autocomplete="username" required placeholder="Username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+
+      <button class="btn primary full" type="submit">Login</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div><b>Money Manager</b><small>PRO ACCOUNT</small></div>
+      </div>
+
+      <p class="nav-title">MAIN MENU</p>
+      <button class="nav-btn active" data-page="dashboardPage">▦ <span>Dashboard</span></button>
+      <button class="nav-btn" data-page="entriesPage">＋ <span>Add Amount</span></button>
+      <button class="nav-btn" data-page="historyPage">↕ <span>History</span></button>
+      <button class="nav-btn" data-page="reportsPage">▥ <span>Reports & Chart</span></button>
+
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar">A</div>
+          <div><b>Admin</b><small>Personal Account</small></div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p>Manage every balance independently.</p>
+        </div>
+        <div class="top-status"><i></i> PERSONAL FINANCE</div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="hero">
+          <div>
+            <span class="eyebrow">YOUR FINANCIAL SPACE</span>
+            <h1>Welcome back, Admin</h1>
+            <p>Every amount. Every category. Your control.</p>
+          </div>
+          <div class="hero-symbol">◈</div>
+        </div>
+
+        <div class="section-head">
+          <div><h3>My Balances</h3><p>Balances in DH</p></div>
+          <button class="btn outline" data-goto="entriesPage">＋ Add Amount</button>
+        </div>
+
+        <div class="balance-grid">
+          <article class="balance-card total">
+            <div class="balance-top"><span>Total Balance</span><b>◆</b></div>
+            <h2 id="bal-total">0.00 DH</h2>
+            <small>Automatically follows Savings</small>
+          </article>
+          <article class="balance-card">
+            <div class="balance-top"><span>Income</span><b>↗</b></div>
+            <h2 id="bal-income">0.00 DH</h2>
+            <small>Independent balance</small>
+          </article>
+          <article class="balance-card">
+            <div class="balance-top"><span>Savings</span><b>◉</b></div>
+            <h2 id="bal-savings">0.00 DH</h2>
+            <small>Controls Total Balance</small>
+          </article>
+          <article class="balance-card">
+            <div class="balance-top"><span>Investment</span><b>◇</b></div>
+            <h2 id="bal-investment">0.00 DH</h2>
+            <small>Independent balance</small>
+          </article>
+          <article class="balance-card">
+            <div class="balance-top"><span>Consuming</span><b>◈</b></div>
+            <h2 id="bal-consuming">0.00 DH</h2>
+            <small>Independent balance</small>
+          </article>
+          <article class="balance-card sadaqa-card">
+            <div class="balance-top"><span>Sada9a</span><b>♡</b></div>
+            <h2 id="bal-sada9a">0.00 DH</h2>
+            <small>Independent balance</small>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <div><h3>Total Balance History</h3><p>Your Savings balance over time</p></div>
+        </div>
+        <div class="chart-card dashboard-chart-card">
+          <canvas id="dashboardChart"></canvas>
+        </div>
+      </section>
+
+      <section id="entriesPage" class="page hidden">
+        <div class="page-intro">
+          <span class="eyebrow">MANUAL ENTRY</span>
+          <h1>Add Amount</h1>
+          <p>Choose a category, enter an amount and select a date.</p>
+        </div>
+
+        <div class="entry-layout">
+          <form id="entryForm" class="entry-card">
+            <h3>New Balance Entry</h3>
+            <label for="entryCategory">Balance Category</label>
+            <select id="entryCategory" required>
+              <option value="income">Income</option>
+              <option value="savings">Savings</option>
+              <option value="investment">Investment</option>
+              <option value="consuming">Consuming</option>
+              <option value="sada9a">Sada9a</option>
+            </select>
+
+            <label for="entryAmount">Amount (DH)</label>
+            <input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+
+            <label for="entryDate">Date</label>
+            <input id="entryDate" type="date" required>
+
+            <button class="btn primary full" type="submit">Save Amount</button>
+          </form>
+
+          <div class="entry-side">
+            <div class="tip-card">
+              <span class="tip-icon">✦</span>
+              <h3>Independent Balances</h3>
+              <p>Each entry updates only its selected category. Savings also updates Total Balance.</p>
+            </div>
+            <div class="tip-card green-tip">
+              <span class="tip-icon">♡</span>
+              <h3>Sada9a</h3>
+              <p>When you add a Sada9a amount, a Quranic reminder will appear.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="historyPage" class="page hidden">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR RECORDS</span>
+          <h1>History</h1>
+          <p>All your recorded amounts and dates.</p>
+        </div>
+        <div class="table-card">
+          <table>
+            <thead><tr><th>CATEGORY</th><th>AMOUNT</th><th>DATE</th><th>ACTION</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+          <div id="emptyHistory" class="empty">No entries yet.</div>
+        </div>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="page-intro">
+          <span class="eyebrow">ANALYTICS</span>
+          <h1>Reports & Chart</h1>
+          <p>Choose a period and dates to review your financial activity.</p>
+        </div>
+
+        <div class="report-actions">
+          <select id="reportPeriod" class="period-select">
+            <option value="daily">Daily Report</option>
+            <option value="weekly">Weekly Report</option>
+            <option value="monthly" selected>Monthly Report</option>
+          </select>
+
+          <div id="dailyFilter" class="date-filter hidden">
+            <label for="dailyDate">Choose a day</label>
+            <input type="date" id="dailyDate">
+          </div>
+
+          <div id="weeklyFilter" class="date-filter hidden">
+            <label for="weeklyStart">From</label>
+            <input type="date" id="weeklyStart">
+            <label for="weeklyEnd">To</label>
+            <input type="date" id="weeklyEnd">
+          </div>
+
+          <div id="monthlyFilter" class="date-filter">
+            <label for="monthlyDate">Choose a month</label>
+            <input type="month" id="monthlyDate">
+          </div>
+
+          <button id="downloadPdf" class="btn primary">↓ Download PDF</button>
+          <button id="printPdf" class="btn outline">▣ Print PDF</button>
+        </div>
+
+        <p id="periodSummary" class="period-summary"></p>
+
+        <div class="report-grid">
+          <div class="chart-card">
+            <div class="chart-title"><h3>Amounts by Category</h3><span>DH</span></div>
+            <canvas id="categoryChart"></canvas>
+          </div>
+          <div class="chart-card activity-card">
+            <div class="chart-title"><h3>Financial Activity Summary</h3><span>OVERVIEW</span></div>
+            <div id="activitySummary"></div>
+          </div>
+        </div>
+
+        <div class="table-card report-table">
+          <h3>Current Balance Summary</h3>
+          <table>
+            <thead><tr><th>CATEGORY</th><th>BALANCE</th></tr></thead>
+            <tbody id="reportBalances"></tbody>
+          </table>
+        </div>
+
+        <div class="table-card report-table">
+          <h3>Selected Period Entries</h3>
+          <table>
+            <thead><tr><th>CATEGORY</th><th>AMOUNT</th><th>DATE</th></tr></thead>
+            <tbody id="periodEntriesBody"></tbody>
+          </table>
+          <div id="emptyPeriodEntries" class="empty">No entries in this period.</div>
+        </div>
+      </section>
+
+      <footer>Money Manager Pro <span>•</span> Your money, your decisions.</footer>
+    </main>
+  </div>
+
+  <div id="ayahModal" class="modal hidden">
+    <div class="ayah-card">
+      <button id="closeAyah" class="close-modal">×</button>
+      <div class="ayah-star">۞</div>
+      <span class="eyebrow">A REMINDER FROM THE QURAN</span>
+      <div class="ayah-arabic" dir="rtl">إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ</div>
+      <p class="ayah-translation">Indeed, it is Allah who is the Provider, the firm possessor of strength.</p>
+      <span class="ayah-reference">Surah Adh-Dhariyat · 51:58</span>
+      <button id="ayahOk" class="btn primary full">الحمد لله</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
